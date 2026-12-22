@@ -1,0 +1,11 @@
+{% extends "students/base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<div class="card"><h2>Welcome, {{ student.full_name }}!</h2>
+<p>{{ student.matric_no }} &middot; {{ student.department }} &middot; {{ student.level }} Level</p>
+<p>Current session: {{ session }}, semester {{ semester }}</p></div>
+<div class="grid">
+<div class="card stat"><b>{{ reg_count }}</b>Courses registered</div>
+<div class="card stat"><b>{{ reg_units }}</b>Units registered</div>
+<div class="card stat"><b>{{ cgpa }}</b>CGPA ({{ total_units }} units)</div></div>
+<div class="card"><a class="btn" href="{% url 'courses' %}">Register Courses</a> <a class="btn" href="{% url 'results' %}">View Results</a></div>
+{% endblock %}

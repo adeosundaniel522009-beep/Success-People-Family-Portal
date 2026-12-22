@@ -1,0 +1,10 @@
+{% extends "students/base.html" %}{% block title %}Course Registration{% endblock %}
+{% block content %}
+<div class="card"><h2>Course Registration</h2><p>{{ session }} session, semester {{ semester }}. Maximum {{ max_units }} units.</p>
+<form method="post">{% csrf_token %}<div class="wrap"><table>
+<tr><th></th><th>Code</th><th>Title</th><th>Units</th></tr>
+{% for c in courses %}<tr><td><input type="checkbox" name="course" value="{{ c.id }}" {% if c.id in registered %}checked{% endif %}></td>
+<td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.units }}</td></tr>
+{% empty %}<tr><td colspan="4">No courses available for your department and level yet.</td></tr>{% endfor %}
+</table></div><br><button type="submit">Save Registration</button></form></div>
+{% endblock %}

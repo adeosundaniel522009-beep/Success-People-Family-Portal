@@ -1,0 +1,9 @@
+{% extends "students/base.html" %}{% block title %}Results{% endblock %}
+{% block content %}
+<div class="card"><h2>My Results</h2><p><strong>CGPA: {{ cgpa }}</strong> ({{ total_units }} units)</p></div>
+{% for b in blocks %}<div class="card"><h3>{{ b.session }} session, semester {{ b.semester }}</h3>
+<div class="wrap"><table><tr><th>Code</th><th>Title</th><th>Units</th><th>Score</th><th>Grade</th></tr>
+{% for r in b.rows %}<tr><td>{{ r.course.code }}</td><td>{{ r.course.title }}</td><td>{{ r.course.units }}</td><td>{{ r.score }}</td><td>{{ r.grade }}</td></tr>{% endfor %}
+</table></div><p>Semester GPA: <strong>{{ b.gpa }}</strong> ({{ b.units }} units)</p></div>
+{% empty %}<div class="card">No results have been published yet.</div>{% endfor %}
+{% endblock %}

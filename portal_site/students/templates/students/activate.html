@@ -1,0 +1,12 @@
+{% extends "students/base.html" %}{% block title %}Set Password | Success People Family{% endblock %}
+{% block content %}
+<div class="card login"><h2>Set Your Password</h2>
+<p>Use your matric number and the phone number the admin registered for you.</p>
+<form method="post">{% csrf_token %}
+<label>Matric Number</label><input type="text" name="matric_no" required>
+<label>Registered Phone Number</label><input type="tel" name="phone" required>
+<label>New Password</label><input type="password" name="password1" required autocomplete="new-password">
+<label>Confirm New Password</label><input type="password" name="password2" required autocomplete="new-password">
+<button type="submit">Set Password</button></form>
+<p><a href="{% url 'login' %}">Back to login</a></p></div>
+{% endblock %}

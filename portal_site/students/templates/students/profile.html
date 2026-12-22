@@ -1,0 +1,9 @@
+{% extends "students/base.html" %}{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="card"><h2>My Profile</h2><table>
+<tr><th>Name</th><td>{{ student.full_name }}</td></tr>
+<tr><th>Matric No</th><td>{{ student.matric_no }}</td></tr>
+<tr><th>Department</th><td>{{ student.department }}</td></tr>
+<tr><th>Level</th><td>{{ student.level }}</td></tr>
+<tr><th>Phone</th><td>{{ student.phone|default:"-" }}</td></tr></table></div>
+{% endblock %}
